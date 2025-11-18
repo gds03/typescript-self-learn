@@ -5,7 +5,7 @@ const lastRun = supabaseTs != null ? new Date(supabaseTs) : new Date(0);
 const now = new Date();
 
 try {
-  const interval = CronExpressionParser.parse('0 18 cc * 1,3,5');
+  const interval = CronExpressionParser.parse('0 18 1 * 1,3,5');
   const next = interval.next().getTime();
   const afterNext = interval.next().getTime();
 

@@ -1,39 +1,33 @@
-# Node.js dependencies
+# Root-level ignores
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+*.log
+logs/
+.env
+.env.*
 
-# TypeScript build output
+# TypeScript build outputs (common across projects)
 dist/
 build/
 out/
+*.tsbuildinfo
 
-# Ignore compiled JavaScript files if you only want to track .ts
+# Ignore compiled JS if you only want to track TS
 *.js
 *.js.map
 
-# TypeScript cache
-*.tsbuildinfo
-
-# Environment variables
-.env
-.env.test
-.env.production
-
-# Logs
-logs
-*.log
-*.log.*
+# Coverage reports
 coverage/
 
-# IDE/editor settings
+# IDE/editor configs
 .vscode/
 .idea/
-*.swp
-*.swo
 
 # OS files
 .DS_Store
 Thumbs.db
+
+# Project-specific ignores (if you want per-project granularity)
+project-a/node_modules/
+project-a/dist/
+project-b/node_modules/
+project-b/dist/

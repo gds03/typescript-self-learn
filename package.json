@@ -1,0 +1,8 @@
+{
+  "name": "root",
+  "private": true,
+  "workspaces": [
+    "ts-cronparser",
+    "ts-lambda-vsa-di"
+  ]
+}
