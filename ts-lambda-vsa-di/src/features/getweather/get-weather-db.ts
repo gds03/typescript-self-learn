@@ -1,4 +1,5 @@
-import { DynamoDB } from "aws-sdk";
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBDocumentClient, GetCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
 
 export interface GetWeatherDbEntry {
     username: string,
@@ -17,47 +18,42 @@ export interface IGetWeatherDb {
 
 export class GetWeatherDb implements IGetWeatherDb {
     private static readonly TableName = "Lambda-Node-First-Table";
-    private readonly _ddbFactory = () => new DynamoDB.DocumentClient();
+    private readonly _ddb: DynamoDBDocumentClient;
+
+    constructor() {
+        const client = new DynamoDBClient({});
+        this._ddb = DynamoDBDocumentClient.from(client);
+    }
 
     public async getUsernameDataAsync(username: string): Promise<GetWeatherDbEntry | null> {
-        const params = {
+        const command = new GetCommand({
             TableName: GetWeatherDb.TableName,
-            Key: { 
+            Key: {
                 username: username
-            },
-            
-        };
+            }
+        });
 
-        const response = await this._ddbFactory().get(params).promise();
-        if(!response.Item){
+        const response = await this._ddb.send(command);
+        if (!response.Item) {
             return null
         }
-        return {
-            username: response.Item.username,
-            updatedAt: response.Item.updatedAt,
-            feelLike: response.Item.feelLike,
-            temp: response.Item.temp,
-            humidity: response.Item.humidity,
-            wind: response.Item.wind, 
-        } as GetWeatherDbEntry;
+        return response.Item as GetWeatherDbEntry;
     }
-    
+
 
     public async saveUsernameDataAsync(request: GetWeatherDbEntry): Promise<void> {
-        const params = {
+        const command = new PutCommand({
             TableName: GetWeatherDb.TableName,
-            Item:
-            {
+            Item: {
                 username: request.username,
                 updatedAt: request.updatedAt,
-
                 feelLike: request.feelLike,
                 temp: request.temp,
                 humidity: request.humidity,
                 wind: request.wind
             }
-        };
-       
-        await this._ddbFactory().put(params).promise();       
+        });
+
+        await this._ddb.send(command);
     }
 }
